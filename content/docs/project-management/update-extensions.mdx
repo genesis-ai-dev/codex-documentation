@@ -26,7 +26,7 @@ You can verify the app version from **Help > About Codex** on Windows/Linux or *
 
 ## Understand Extension Pins
 
-Some projects require specific versions of the Codex Translation Editor, Frontier Authentication, and related extensions. Codex uses **CodexConductor** to manage these version pins.
+Some projects require specific versions of the Codex Translation Editor, Frontier Authentication, and related extensions. Codex uses **CodexConductor** together with **Codex Translation Editor** and **Frontier Authentication** to keep those version pins (and pin removals) consistent across a team.
 
 When a project has pins:
 
@@ -34,9 +34,10 @@ When a project has pins:
 - Extensions in that profile may be installed from pinned VSIX releases.
 - Codex may reload before the project opens.
 - The translation editor may wait with a message like "Applying extension version pins" until the required versions match.
+- Syncing may require a recent Codex desktop app build. If your desktop app is older than the project's minimum version, sync pauses and shows an **Update Codex** notice in the bottom-left status bar.
 
 <Callout type="warning">
-Do not manually update the Codex Translation Editor from the Extensions panel for a pinned team project unless your coordinator or support asks you to. The project may switch back to the pinned version.
+Do not manually update the Codex Translation Editor or Frontier Authentication from the Extensions panel for a pinned team project unless your coordinator or support asks you to. The project may switch back to the pinned version.
 </Callout>
 
 ## Manage Pins as a Coordinator
@@ -57,16 +58,27 @@ Manual extension updates are mainly for unpinned projects or support-directed tr
 
 ## Verifying Your Versions
 
-Support requests and bug reports usually need both version numbers:
+Support requests and bug reports usually need both the app version and extension versions:
 
 - **App version**: **Help > About Codex** on Windows/Linux, or **Codex > About Codex** on macOS.
-- **Extension version**: open the Extensions panel and find **Codex Translation Editor**. The version number appears next to the extension name.
+- **Extension versions**: open the Extensions panel and check **Codex Translation Editor** and **Frontier Authentication**. Each version number appears next to the extension name.
 
 ## Troubleshooting Update Issues
 
-### Codex is stuck applying extension pins
+### Codex is stuck or paused applying extension pins
 
-Stay online and wait for the profile switch or extension download. If Codex shows an error report, copy it and include it with your support request.
+Stay online and wait for the profile switch or extension download. If Codex cannot finish loading a pinned extension (for example, because you were offline or a package was temporarily unavailable), recovery pauses instead of looping reloads.
+
+Once your connection or packages are ready:
+
+1. Click **Retry Recovery** on the warning banner, or
+2. Open the Command Palette (`Ctrl+Shift+P` on Windows/Linux, `Cmd+Shift+P` on macOS) and run **Codex: Retry Project Extension Recovery**.
+
+If Codex still shows an error report, copy it and include it with your support request.
+
+### Sync paused because a newer Codex app version is required
+
+Projects using coordinated extension pins or saved on a newer Codex build can require a minimum Codex desktop app version before syncing. Click **Update Codex** in the bottom-left status bar (or open the lower-left **Manage** menu—the gear icon, or the book-with-pushpin icon in a pinned profile—and choose the update action shown), restart Codex after installing, and sync again.
 
 ### Extension update does not stick
 

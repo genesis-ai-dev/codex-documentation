@@ -11,12 +11,25 @@ This page summarizes user-facing changes that matter when following the document
 
 | Component | Latest stable release reflected here |
 | --- | --- |
-| **Codex Translation Editor extension** | `0.35.0` |
-| **Codex desktop app** | `1.108.13184` |
+| **Codex Translation Editor extension** | `0.36.0` |
+| **Frontier Authentication extension** | `0.12.0` |
+| **Codex desktop app** | `1.108.18127` |
 
 <Callout type="info">
 If your installed version is older, update Codex before troubleshooting behavior that differs from these docs.
 </Callout>
+
+## Codex Translation Editor 0.36.0 & Frontier Authentication 0.12.0
+
+Published December 7, 2026. These two extensions ship together (`0.36.0` requires Frontier Authentication `0.12.0`) and pair with Codex Desktop App `1.108.18127`.
+
+### Improvements
+
+- **Coordinated extension pin recovery**: extension version pin changes and unpins now carry per-extension timestamps and are reconciled across the desktop app, Codex Translation Editor, and Frontier Authentication before sync, during merges, and during Project Update. Removing a pin stays removed instead of coming back from an older copy, and offline syncs keep your last accepted pins rather than clearing them. If pin recovery cannot finish (for example, while offline or when a package is unavailable), recovery pauses instead of looping reloads and offers **Retry Recovery** (or **Codex: Retry Project Extension Recovery** from the Command Palette). See [Update Codex and Extensions](/docs/project-management/update-extensions).
+- **Minimum Codex app version check before sync**: projects now record a minimum required Codex desktop app version (`requiredBinary`), and pinned projects require a build newer than `1.108.13184`. If your desktop app is too old to sync safely, Frontier pauses sync, shows an **Update Codex** item in the bottom-left status bar, and prompts you to check for updates from the lower-left Manage menu. See [Sync Troubleshooting](/docs/project-management/sync-troubleshooting).
+- **Clearer blocked and skipped sync status**: when a sync cannot run—because you are offline, another sync is already in progress, or an update or swap is required—Codex now reports the skipped or blocked state right away instead of continuing into post-sync steps.
+
+Full changelogs: [codex-editor 0.36.0](https://github.com/genesis-ai-dev/codex-editor/releases/tag/0.36.0) · [Frontier Authentication 0.12.0 on Open VSX](https://open-vsx.org/extension/frontier-rnd/frontier-authentication/0.12.0).
 
 ## Codex Translation Editor 0.35.0
 
@@ -37,36 +50,24 @@ Full changelog: [codex-editor 0.35.0](https://github.com/genesis-ai-dev/codex-ed
 
 Published September 17, 2026.
 
-### New Features
-
-- **Character audio export options**: audio export now combines camera-angle variants of a character label, such as `Alex (ON)` and `Alex (Off)`, into one consolidated track by default, keeping each recording at its original timeline position. Open **Character options…** to add or remove which trailing markers get ignored, or turn on **Separate by Camera Angles per Character** to export full labels as separate tracks. See [Exporting Your Project](/docs/translation/exporting-project#audio-export).
-
-### Improvements
-
-- The edit history panel now attaches to its cell editor instead of the viewport, so it moves with the cell, stays within the editor's width, and scrolls internally for long histories.
-- Character audio consolidation now supports overlapping recordings, after an upgrade to the bundled FFmpeg build.
+- **Character audio export options** (combining camera-angle variants into one track by default, with **Character options…** and **Separate by Camera Angles per Character**), overlapping recording consolidation, and an edit history panel that stays attached to its cell editor. See [Exporting Your Project](/docs/translation/exporting-project#audio-export).
 
 Full changelog: [codex-editor 0.34.0](https://github.com/genesis-ai-dev/codex-editor/releases/tag/0.34.0).
 
-## Codex Translation Editor 0.33.0
+## Codex Desktop App 1.108.18127
 
-Published September 9, 2026.
+Published December 4, 2026.
 
-- **Round-trip export works under any media strategy**, including **Stream Only**, alongside fixes for a subtitle-import data-loss bug, DOCX round-trip mapping, hidden-cell navigation counts, and duplicate sync requests. See [Media and Storage](/docs/project-management/media-and-storage) and [Exporting Your Project](/docs/translation/exporting-project).
+- Codex remains based on VS Code `1.108.1`.
+- **Coordinated project pin recovery**: CodexConductor resolves timestamped extension pins and unpins on startup, recovers invalid or missing core extension installations, pauses cleanly instead of looping reloads when recovery is blocked, and adds **Codex: Retry Project Extension Recovery** to the Command Palette. See [Update Codex and Extensions](/docs/project-management/update-extensions).
+- **Unified, signed Windows installer**: a single scope-aware installer (`CodexInstall-x64` or `CodexInstall-arm64`) lets you choose **Current User** or **All Users**, detects existing installations, and migrates scopes safely. The Windows setup/uninstall engine and shipped native modules are code-signed, and silent Windows updates are more reliable. See [Download Codex Editor](/docs/getting-started/download-codex).
 
-Full changelog: [codex-editor 0.33.0](https://github.com/genesis-ai-dev/codex-editor/releases/tag/0.33.0).
-
-## Codex Desktop App 1.108.13184
-
-Published May 12, 2026.
-
-- Codex is based on VS Code `1.108.1`.
-- Extension management for pinned profiles was reworked. This supports the CodexConductor behavior described in [Update Codex and Extensions](/docs/project-management/update-extensions).
-
-Full changelog and downloads: [codex 1.108.13184](https://github.com/genesis-ai-dev/codex/releases/tag/1.108.13184).
+Full changelog and downloads: [codex 1.108.18127](https://github.com/genesis-ai-dev/codex/releases/tag/1.108.18127).
 
 ## Recent Features To Know
 
+- Extension pin changes and unpins sync cleanly across teammates, with explicit **Retry Recovery** instead of reload loops and a minimum app version check before sync.
+- The unified Windows installer lets you choose **Current User** or **All Users** and updates or migrates existing installations safely.
 - Re-importing a file already in the project previews the changes and carries translations over to the updated cells.
 - The **Footnotes List** in the Main Menu shows every footnote in the project and jumps to its cell.
 - A built-in audio editor can trim, splice, and re-save cell recordings without external tools.
@@ -87,8 +88,8 @@ Full changelog and downloads: [codex 1.108.13184](https://github.com/genesis-ai-
 - **Windows/Linux**: **Help > About Codex**.
 - **macOS**: **Codex > About Codex**.
 
-### Extension Version
+### Extension Versions
 
-Open the Extensions panel and find **Codex Translation Editor**. For pinned team projects, do not manually update the extension unless your coordinator or support instructs you to.
+Open the Extensions panel and check both **Codex Translation Editor** and **Frontier Authentication**. For pinned team projects, do not manually update extensions unless your coordinator or support instructs you to.
 
 See [Update Codex and Extensions](/docs/project-management/update-extensions).

@@ -44,7 +44,7 @@ Visit [codexeditor.app](https://codexeditor.app/) to access the download page wi
     href="https://codexeditor.app/downloads" 
     title="Windows"
   >
-    Download x64 installer for Windows 10 or later
+    Download installer for Windows 10 or later (x64 or ARM64)
   </Card>
   <Card 
     href="https://codexeditor.app/downloads" 
@@ -94,25 +94,24 @@ Before downloading, you need to identify your Mac's processor type:
 
 1. Visit [codexeditor.app](https://codexeditor.app/)
 2. Click the **Windows** button at the top of the page
-3. The download will start automatically (x64.exe file)
+3. Download the installer for your PC (`CodexInstall-x64-...exe` for Intel/AMD PCs, or `CodexInstall-arm64-...exe` for Windows on Arm)
 
 ### Installation Process
 
-1. Locate the downloaded `.exe` file (usually in Downloads folder)
-2. Double-click to run the installer
-3. **Important**: You may see Windows security warnings
+1. Locate the downloaded `.exe` file (usually in your Downloads folder)
+2. Double-click to run the installer from your normal Windows account
+3. Choose the installation scope: **Current User** or **All Users**
+   - Setup detects existing Codex installations on your PC. Keep the selected scope to update in place, or switch scopes to migrate (switching away from **All Users** affects everyone on that PC).
+4. Follow the installation wizard prompts
 
-#### Handling Windows Security (Unsigned Application)
+#### Handling Windows Security Prompts
 
-Windows may show security warnings because the application isn't code-signed:
+Windows release installers are code-signed, but Windows Defender SmartScreen may still occasionally warn on brand-new releases while reputation builds:
 
 1. **SmartScreen Warning**: If you see "Windows protected your PC"
-   - Click "More info"
-   - Click "Run anyway"
-2. **User Account Control**: Allow the installer to make changes
-3. Follow the installation wizard prompts
-
-**What "Unsigned" Means**: The application doesn't have a digital signature from a recognized certificate authority (aka Microsoft). Windows flags this as potentially risky, but it's safe to proceed.
+   - Click **More info**
+   - Click **Run anyway**
+2. **User Account Control**: If you chose **All Users** (or are migrating from an all-users installation), approve the administrator prompt so setup can update the installation.
 
 </Tab>
 <Tab value="Linux">
